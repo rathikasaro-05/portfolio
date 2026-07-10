@@ -18,21 +18,24 @@ export const achievements = [
     title: "Prajnotsavah 2K24",
     organization: "Kalasalingam Academy of Research and Education",
     description: "Presented a project at the national-level project expo.",
-    year: "2024"
+    year: "2024",
+    preview: "/previews/certificates/prajnotsavah.jpeg",
   },
 
   {
     title: "Mini Project Expo 2K25",
     organization: "SRM Madurai College for Engineering and Technology",
     description: "Presented an innovative mini project during the college project exhibition.",
-    year: "2025"
+    year: "2025",
+    preview: "/previews/certificates/miniproject.jpeg",
   },
 
   {
     title: "What the Figma - Vortex '26",
     organization: "NIT Tiruchirappalli",
     description: "Participated in a national-level UI/UX design event focusing on Figma and design thinking.",
-    year: "2026"
+    year: "2026",
+    preview: "/previews/certificates/whatthefigma.jpeg",
   }
 ];
 export const contact = {
@@ -46,12 +49,14 @@ export const certifications = [
   {
     title: "AWS Cloud Technical Essentials",
     issuer: "Coursera",
-    category: "Cloud Computing"
+    category: "Cloud Computing",
+    preview: "/previews/certificates/coursera.png",
   },
   {
     title: "Data Science Tools for AI Application",
     issuer: "SRM Institute of Science and Technology",
-    category: "Artificial Intelligence"
+    category: "Artificial Intelligence",
+    preview: "/previews/certificates/datascience.jpeg",
   },
   {
     title: "Spring 5 Basics with Spring Boot",
@@ -76,12 +81,14 @@ export const certifications = [
   {
     title: "Java Workshop",
     issuer: "DLK Technologies, Chennai",
-    category: "Workshop"
+    category: "Workshop",
+    preview: "/previews/certificates/javaworkshop.jpeg",
   },
   {
     title: "From Student to UX Professional",
     issuer: "GUVI & HCL",
-    category: "UI/UX"
+    category: "UI/UX",
+    preview: "/previews/certificates/uxprofessional.jpeg",
   }
 ];
 export const internships = [
@@ -91,6 +98,7 @@ export const internships = [
     duration: "2025",
     description:
       "Worked on cloud computing concepts, cloud service models, virtualization, deployment models, and practical cloud technologies with hands-on exposure.",
+      preview: "/previews/certificates/elysium.jpeg",
   },
 
   {
@@ -99,6 +107,7 @@ export const internships = [
     duration: "2025",
     description:
       "Gained practical knowledge of database fundamentals, enterprise database workflows, project management concepts, and Primavera software.",
+      preview: "/previews/certificates/equiv.jpeg",
   },
 
   {
@@ -107,6 +116,7 @@ export const internships = [
     duration: "2025",
     description:
       "Designed user-friendly interfaces and interactive prototypes using Figma. Gained hands-on experience in wireframing, user-centered design, prototyping, and creating modern UI/UX solutions.",
+      preview: "/previews/certificates/retech.jpeg",
   },
 
   {
@@ -115,6 +125,7 @@ export const internships = [
     duration: "2026",
     description:
       "Learned the fundamentals of data analytics, including data visualization, data interpretation, business insights, and analytical thinking through practical projects and industry-oriented learning.",
+      preview: "/previews/certificates/adroit.jpeg",
   },
 ];
 export const projects = [

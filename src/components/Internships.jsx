@@ -1,7 +1,11 @@
 import { motion } from "framer-motion";
 import { internships } from "../data/portfolio";
+import { useState } from "react";
+import PreviewModal from "./PreviewModal";
 
 function Internships() {
+  const [selectedImage, setSelectedImage] = useState(null);
+
   return (
     <section
       id="internships"
@@ -9,6 +13,7 @@ function Internships() {
     >
       <div className="max-w-5xl mx-auto">
 
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -25,6 +30,7 @@ function Internships() {
           </p>
         </motion.div>
 
+        {/* Timeline */}
         <div className="relative border-l-4 border-cyan-500 ml-6">
 
           {internships.map((item, index) => (
@@ -38,8 +44,10 @@ function Internships() {
               className="mb-14 ml-8 relative"
             >
 
+              {/* Timeline Dot */}
               <div className="absolute -left-12 top-2 w-6 h-6 bg-cyan-400 rounded-full border-4 border-slate-950"></div>
 
+              {/* Card */}
               <div className="bg-slate-900 rounded-2xl border border-slate-700 p-6 hover:border-cyan-400 hover:shadow-xl hover:shadow-cyan-500/20 transition">
 
                 <span className="text-cyan-400 font-semibold">
@@ -58,6 +66,14 @@ function Internships() {
                   {item.description}
                 </p>
 
+                {/* Preview Button */}
+                <button
+                  onClick={() => setSelectedImage(item)}
+                  className="mt-5 px-4 py-2 rounded-lg bg-cyan-500 text-white hover:bg-cyan-600 transition"
+                >
+                  Preview
+                </button>
+
               </div>
 
             </motion.div>
@@ -67,6 +83,14 @@ function Internships() {
         </div>
 
       </div>
+
+      {/* Preview Modal */}
+      <PreviewModal
+        isOpen={selectedImage !== null}
+        onClose={() => setSelectedImage(null)}
+        image={selectedImage?.preview}
+        title={selectedImage?.company}
+      />
     </section>
   );
 }

@@ -1,8 +1,12 @@
 import { motion } from "framer-motion";
 import { achievements } from "../data/portfolio";
 import { FaTrophy } from "react-icons/fa";
+import { useState } from "react";
+import PreviewModal from "./PreviewModal";
 
 function Achievements() {
+  const [selectedImage, setSelectedImage] = useState(null);
+
   return (
     <section
       id="achievements"
@@ -10,6 +14,7 @@ function Achievements() {
     >
       <div className="max-w-7xl mx-auto">
 
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -26,12 +31,13 @@ function Achievements() {
           </p>
         </motion.div>
 
+        {/* Achievement Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
           {achievements.map((item, index) => (
 
             <motion.div
-              key={index}
+              key={item.id}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.15 }}
@@ -63,6 +69,14 @@ function Achievements() {
                 {item.year}
               </span>
 
+              {/* Preview Button */}
+              <button
+                onClick={() => setSelectedImage(item)}
+                className="mt-6 w-full bg-cyan-500 hover:bg-cyan-600 text-white py-3 rounded-xl font-semibold transition"
+              >
+                Preview
+              </button>
+
             </motion.div>
 
           ))}
@@ -70,6 +84,14 @@ function Achievements() {
         </div>
 
       </div>
+
+      {/* Preview Modal */}
+      <PreviewModal
+        isOpen={selectedImage !== null}
+        onClose={() => setSelectedImage(null)}
+        image={selectedImage?.preview}
+        title={selectedImage?.title}
+      />
     </section>
   );
 }
