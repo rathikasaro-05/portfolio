@@ -1,87 +1,132 @@
-import { motion } from "framer-motion";
+
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { certifications } from "../data/portfolio";
-import { FaCertificate } from "react-icons/fa";
+import {
+  FaCertificate,
+  FaEye,
+  FaArrowRight,
+} from "react-icons/fa";
 import PreviewModal from "./PreviewModal";
 
 function Certifications() {
   const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const reduceMotion = useReducedMotion();
 
   return (
     <>
-      <section
-        id="certifications"
-        className="bg-slate-900 text-white py-24 px-8"
-      >
-        <div className="max-w-7xl mx-auto">
+      <section id="certifications" className="certifications-section">
+        <div className="certifications-container">
 
+          {/* SECTION HEADING */}
           <motion.div
-            initial={{ opacity: 0, y: -30 }}
+            className="certifications-heading"
+            initial={reduceMotion ? false : { opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="text-center mb-20"
           >
-            <h2 className="text-5xl font-bold">
-              My <span className="text-cyan-400">Certifications</span>
+            <span className="certifications-eyebrow">
+              LEARNING & ACHIEVEMENT
+            </span>
+
+            <h2>
+              My <span>Certifications.</span>
             </h2>
 
-            <p className="text-gray-400 mt-5">
-              Certifications that strengthened my technical knowledge and practical skills.
+            <div className="certifications-heading-line" />
+
+            <p>
+              Certifications that strengthened my technical knowledge,
+              expanded my skills and supported my continuous learning journey.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* CERTIFICATION COUNT */}
+          <div className="certifications-topline">
+            <span>MY LEARNING MILESTONES</span>
+            <span className="certifications-count">
+              {String(certifications.length).padStart(2, "0")} CERTIFICATIONS
+            </span>
+          </div>
 
+          {/* CERTIFICATE GRID */}
+          <div className="certifications-grid">
             {certifications.map((certificate, index) => (
-
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
+              <motion.article
+                key={certificate.id ?? `${certificate.title}-${index}`}
+                className="certificate-card"
+                initial={reduceMotion ? false : { opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{
-                  y: -10,
-                  scale: 1.03,
-                }}
-                className="bg-slate-950 border border-slate-700 rounded-2xl p-8 hover:border-cyan-400 hover:shadow-[0_0_40px_rgba(34,211,238,0.25)] transition-all"
+                transition={{ duration: 0.55, delay: index * 0.08 }}
+                viewport={{ once: true, amount: 0.15 }}
+                whileHover={reduceMotion ? undefined : { y: -7 }}
               >
+                <div className="certificate-card-top">
+                  <div className="certificate-icon">
+                    <FaCertificate />
+                  </div>
 
-                <div className="text-5xl text-cyan-400 mb-6">
-                  <FaCertificate />
+                  <span className="certificate-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </div>
 
-                <h3 className="text-xl font-bold mb-3">
-                  {certificate.title}
-                </h3>
+                <div className="certificate-card-content">
+                  <span className="certificate-label">
+                    CERTIFICATE
+                  </span>
 
-                <p className="text-blue-300">
-                  {certificate.issuer}
-                </p>
+                  <h3>{certificate.title}</h3>
 
-                <span className="inline-block mt-5 px-4 py-2 rounded-full bg-cyan-500/20 text-cyan-300 text-sm">
-                  {certificate.category}
-                </span>
+                  <p className="certificate-issuer">
+                    {certificate.issuer}
+                  </p>
 
-                {certificate.preview && (
-                  <button
-                    onClick={() => setSelectedCertificate(certificate)}
-                    className="mt-6 w-full bg-cyan-500 hover:bg-cyan-600 text-white py-3 rounded-xl font-semibold transition"
-                  >
-                    Preview
-                  </button>
-                )}
+                  <div className="certificate-category">
+                    {certificate.category}
+                  </div>
+                </div>
 
-              </motion.div>
-
+                <div className="certificate-card-footer">
+                  {certificate.preview ? (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCertificate(certificate)}
+                      className="certificate-preview-button"
+                    >
+                      <FaEye />
+                      View Certificate
+                      <FaArrowRight className="certificate-arrow" />
+                    </button>
+                  ) : (
+                    <span className="certificate-learning-note">
+                      <span className="certificate-learning-dot" />
+                      LEARNING MILESTONE
+                    </span>
+                  )}
+                </div>
+              </motion.article>
             ))}
-
           </div>
+
+          {/* FOOTER MESSAGE */}
+          <motion.div
+            className="certifications-footer"
+            initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <span>✦</span>
+            Every new skill is another achievement.
+            <span>✦</span>
+          </motion.div>
 
         </div>
       </section>
 
+      {/* PREVIEW MODAL */}
       <PreviewModal
         isOpen={selectedCertificate !== null}
         onClose={() => setSelectedCertificate(null)}

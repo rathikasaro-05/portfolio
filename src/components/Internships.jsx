@@ -1,90 +1,112 @@
-import { motion } from "framer-motion";
-import { internships } from "../data/portfolio";
+
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { internships } from "../data/portfolio";
+import { FaBriefcase, FaEye, FaArrowRight } from "react-icons/fa";
 import PreviewModal from "./PreviewModal";
 
 function Internships() {
   const [selectedImage, setSelectedImage] = useState(null);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section
-      id="internships"
-      className="bg-slate-950 text-white py-24 px-8"
-    >
-      <div className="max-w-5xl mx-auto">
+    <section id="internships" className="internships-section">
+      <div className="internships-container">
 
-        {/* Heading */}
+        {/* SECTION HEADING */}
         <motion.div
-          initial={{ opacity: 0, y: -30 }}
+          className="internships-heading"
+          initial={reduceMotion ? false : { opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
         >
-          <h2 className="text-5xl font-bold">
-            Internship <span className="text-cyan-400">Journey</span>
+          <span className="internships-eyebrow">LEARNING THROUGH EXPERIENCE</span>
+
+          <h2>
+            My Internship <span>Journey.</span>
           </h2>
 
-          <p className="text-gray-400 mt-5">
-            My professional learning experiences across multiple domains.
+          <div className="internships-heading-line" />
+
+          <p>
+            My professional learning experiences across multiple domains,
+            where I explored new technologies, developed practical skills
+            and gained valuable industry exposure.
           </p>
         </motion.div>
 
-        {/* Timeline */}
-        <div className="relative border-l-4 border-cyan-500 ml-6">
-
+        {/* INTERNSHIP TIMELINE */}
+        <div className="internship-timeline">
           {internships.map((item, index) => (
-
-            <motion.div
+            <motion.article
               key={item.id}
-              initial={{ opacity: 0, x: -60 }}
+              className="internship-timeline-item"
+              initial={reduceMotion ? false : { opacity: 0, x: -35 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.2 }}
-              viewport={{ once: true }}
-              className="mb-14 ml-8 relative"
+              transition={{ duration: 0.6, delay: index * 0.12 }}
+              viewport={{ once: true, amount: 0.2 }}
             >
+              <div className="internship-timeline-marker">
+                <FaBriefcase />
+              </div>
 
-              {/* Timeline Dot */}
-              <div className="absolute -left-12 top-2 w-6 h-6 bg-cyan-400 rounded-full border-4 border-slate-950"></div>
+              <div className="internship-card">
+                <div className="internship-card-top">
+                  <span className="internship-duration">
+                    {item.duration}
+                  </span>
 
-              {/* Card */}
-              <div className="bg-slate-900 rounded-2xl border border-slate-700 p-6 hover:border-cyan-400 hover:shadow-xl hover:shadow-cyan-500/20 transition">
+                  <span className="internship-number">
+                    EXPERIENCE {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
 
-                <span className="text-cyan-400 font-semibold">
-                  {item.duration}
-                </span>
+                <h3>{item.company}</h3>
 
-                <h3 className="text-2xl font-bold mt-2">
-                  {item.company}
-                </h3>
+                <h4>{item.role}</h4>
 
-                <h4 className="text-blue-300 mt-2">
-                  {item.role}
-                </h4>
-
-                <p className="text-gray-400 mt-4 leading-7">
+                <p className="internship-description">
                   {item.description}
                 </p>
 
-                {/* Preview Button */}
-                <button
-                  onClick={() => setSelectedImage(item)}
-                  className="mt-5 px-4 py-2 rounded-lg bg-cyan-500 text-white hover:bg-cyan-600 transition"
-                >
-                  Preview
-                </button>
+                <div className="internship-card-footer">
+                  <span className="internship-learning-label">
+                    <span className="internship-learning-dot" />
+                    PROFESSIONAL LEARNING
+                  </span>
 
+                  <button
+                    type="button"
+                    onClick={() => setSelectedImage(item)}
+                    className="internship-preview-button"
+                  >
+                    <FaEye />
+                    View Experience
+                    <FaArrowRight className="internship-button-arrow" />
+                  </button>
+                </div>
               </div>
-
-            </motion.div>
-
+            </motion.article>
           ))}
-
         </div>
+
+        {/* BOTTOM MESSAGE */}
+        <motion.div
+          className="internships-footer"
+          initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <span>✦</span>
+          Every experience is a step towards growth.
+          <span>✦</span>
+        </motion.div>
 
       </div>
 
-      {/* Preview Modal */}
+      {/* PREVIEW MODAL */}
       <PreviewModal
         isOpen={selectedImage !== null}
         onClose={() => setSelectedImage(null)}

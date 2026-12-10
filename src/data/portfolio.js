@@ -1,6 +1,6 @@
 export const personalInfo = {
   name: "Rathika Saravanan",
-  title: "Aspiring Python Developer",
+  title: "Aspiring Java Developer",
   subtitle: "Cloud Enthusiast • UI/UX Designer • Frontend Developer",
 
   email: "rathikasaravanan051005@gmail.com",
@@ -36,7 +36,27 @@ export const achievements = [
     description: "Participated in a national-level UI/UX design event focusing on Figma and design thinking.",
     year: "2026",
     preview: "/previews/certificates/whatthefigma.jpeg",
-  }
+  },
+
+
+{
+  title: "International Conference Paper Presentation",
+  organization: "Fatima College (Autonomous), Madurai",
+  description: "Presented the research paper 'PhishGuard AI: An AI-Assisted Web Application for Zero-Hour Phishing Website Detection and Risk Analysis' at the International Conference on Intelligent Technologies for Global Sustainability (ICIT4GS – 2026).",
+  year: "2026",
+  preview: "/previews/certificates/phishguard-ai-conference.jpg",
+},
+
+
+{
+  title: "ZYRORA '26 – 24-Hour Hackathon",
+  organization: "AAA College of Engineering and Technology, Sivakasi",
+  description: "Participated in ZYRORA, a 24-hour National-Level Inter-College Hackathon organized by the Department of Artificial Intelligence and Data Science.",
+  year: "2026",
+  preview: "/previews/certificates/zyrora-hackathon.jpg",
+},
+
+
 ];
 export const contact = {
   email: "rathikasaravanan051005@gmail.com",
@@ -61,22 +81,26 @@ export const certifications = [
   {
     title: "Spring 5 Basics with Spring Boot",
     issuer: "Infosys Springboard",
-    category: "Java Development"
+    category: "Java Development",
+    preview: "/previews/certificates/spring-5-basics.pdf",
   },
   {
     title: "Spring Data JPA with Boot",
     issuer: "Infosys Springboard",
-    category: "Java Development"
+    category: "Java Development",
+    preview: "/previews/certificates/spring-data-jpa.pdf",
   },
   {
     title: "Spring REST",
     issuer: "Infosys Springboard",
-    category: "Java Development"
+    category: "Java Development",
+    preview: "/previews/certificates/spring-rest.png",
   },
   {
     title: "Python Problem Solving Quiz (A Grade)",
     issuer: "Kinetrexa Software Pvt. Ltd.",
-    category: "Python"
+    category: "Python",
+    preview: "/previews/certificates/python-problem-solving.pdf",
   },
   {
     title: "Java Workshop",
@@ -197,6 +221,28 @@ export const projects = [
     status: "Completed",
     github: "https://github.com/rathikasaro-05",
     demo: "#",
+  },
+
+
+  {
+    id: 6,
+    title: "PhishGuard AI",
+    description:
+      "An AI-assisted phishing detection platform that analyzes URLs using a Random Forest machine learning model. It classifies websites as Safe, Suspicious, or Phishing and provides risk scores with explainable security indicators.",
+    technologies: [
+      "React",
+      "Vite",
+      "Python",
+      "Flask",
+      "Machine Learning",
+      "Random Forest",
+      "Scikit-learn",
+      "SQLite"
+    ],
+    preview: "/previews/projects/phishguard-ai.png",
+    status: "Completed",
+    github: "",
+    demo: "",
   },
 ];
 export const skills = [

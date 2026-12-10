@@ -1,139 +1,213 @@
-import { motion } from "framer-motion";
-import { skills } from "../data/portfolio";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   FaCode,
   FaLaptopCode,
+  FaDatabase,
   FaCloud,
   FaPalette,
-} from "react-icons/fa";
+  FaXmark,
+} from "react-icons/fa6";
 
 function Skills() {
+  const reduceMotion = useReducedMotion();
+  const [activeCategory, setActiveCategory] = useState(null);
+
   const categories = [
     {
       title: "Programming Languages",
+      subtitle: "Building logic and solving problems",
       icon: <FaCode />,
-      items: skills.filter((skill) =>
-        ["Python", "Java", "C", "C++"].includes(skill.name)
-      ),
+      color: "programming",
+      description:
+        "Programming languages I explore to develop logical thinking and build applications.",
+      items: ["Python", "Java"],
     },
     {
       title: "Web Development",
+      subtitle: "Creating modern web experiences",
       icon: <FaLaptopCode />,
-      items: skills.filter((skill) =>
-        ["HTML", "CSS", "JavaScript", "React"].includes(skill.name)
-      ),
+      color: "web",
+      description:
+        "Technologies used to create responsive, interactive and modern web experiences.",
+      items: ["HTML", "CSS", "JavaScript", "React", "Tailwind CSS", "Bootstrap"],
     },
     {
-      title: "Cloud & Dev Tools",
+      title: "Database & Backend",
+      subtitle: "Working with data and application services",
+      icon: <FaDatabase />,
+      color: "database",
+      description:
+        "Database technologies and backend concepts for managing application data and services.",
+      items: ["SQL", "MySQL", "Supabase", "Node.js", "REST APIs", "JSON"],
+    },
+    {
+      title: "Cloud & Developer Tools",
+      subtitle: "Development environments and cloud platforms",
       icon: <FaCloud />,
-      items: skills.filter((skill) =>
-        ["AWS Cloud"].includes(skill.name)
-      ),
+      color: "cloud",
+      description:
+        "Cloud platforms and development tools that support building and managing applications.",
+      items: ["AWS Cloud", "Git", "GitHub", "VS Code", "Docker", "Postman"],
     },
     {
-      title: "Design Tools",
+      title: "UI/UX & Design",
+      subtitle: "Designing meaningful user experiences",
       icon: <FaPalette />,
-      items: skills.filter((skill) =>
-        ["UI/UX (Figma)", "Canva"].includes(skill.name)
-      ),
+      color: "design",
+      description:
+        "Design tools and concepts for creating intuitive, accessible and user-friendly interfaces.",
+      items: ["Figma", "Canva", "Wireframing", "Prototyping", "Responsive Design"],
     },
   ];
 
-  return (
-    <section
-      id="skills"
-      className="bg-slate-900 text-white py-24 px-8"
-    >
-      <div className="max-w-7xl mx-auto">
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") setActiveCategory(null);
+    };
 
-        {/* Heading */}
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
+
+  return (
+    <section id="skills" className="skills-section">
+      <div className="skills-container">
 
         <motion.div
-          initial={{ opacity: 0, y: -30 }}
+          className="skills-heading"
+          initial={reduceMotion ? false : { opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
         >
-          <h2 className="text-5xl font-bold">
-            Technical <span className="text-cyan-400">Skills</span>
+          <span className="skills-eyebrow">MY TECHNICAL TOOLKIT</span>
+          <h2>
+            Skills & <span>Technologies.</span>
           </h2>
-
-          <p className="text-gray-400 mt-5 text-lg">
-            Technologies and tools that I use to build modern applications.
+          <div className="skills-heading-line" />
+          <p>
+            Exploring technologies, developing new skills and building
+            creative solutions through code, design and innovation.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-10">
-
+        <div className="skills-showcase-grid">
           {categories.map((category, index) => (
-
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
+            <motion.article
+              key={category.title}
+              className={`skills-showcase-card ${category.color}`}
+              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.2 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -8 }}
-              className="bg-slate-950 rounded-2xl border border-slate-700 p-8 hover:border-cyan-400 hover:shadow-[0_0_35px_rgba(34,211,238,0.25)] transition-all"
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              whileHover={reduceMotion ? undefined : { y: -7 }}
             >
-
-              <div className="flex items-center gap-4 mb-8">
-
-                <div className="text-3xl text-cyan-400">
+              <div className="skills-showcase-header">
+                <div className="skills-showcase-icon">
                   {category.icon}
                 </div>
-
-                <h3 className="text-2xl font-bold">
-                  {category.title}
-                </h3>
-
+                <div>
+                  <h3>{category.title}</h3>
+                  <p>{category.subtitle}</p>
+                </div>
               </div>
 
-              {category.items.map((skill, i) => (
-
-                <div key={i} className="mb-6">
-
-                  <div className="flex justify-between mb-2">
-
-                    <span className="font-medium">
-                      {skill.name}
-                    </span>
-
-                    <span className="text-cyan-400 text-sm">
-                      {skill.level}
-                    </span>
-
-                  </div>
-
-                  <div className="w-full h-3 bg-slate-700 rounded-full overflow-hidden">
-
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{
-                        width: `${skill.percentage}%`,
-                      }}
-                      transition={{
-                        duration: 1.2,
-                        delay: i * 0.15,
-                      }}
-                      viewport={{ once: true }}
-                      className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500"
-                    />
-
-                  </div>
-
-                </div>
-
-              ))}
-
-            </motion.div>
-
+              <div className="skills-showcase-footer">
+                <span>EXPLORE • CREATE • LEARN</span>
+                <button
+                  type="button"
+                  className="skills-footer-arrow"
+                  aria-label={`Explore ${category.title}`}
+                  onClick={() => setActiveCategory(category)}
+                >
+                  ↗
+                </button>
+              </div>
+            </motion.article>
           ))}
-
         </div>
 
+        <motion.div
+          className="skills-note"
+          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <span>✧</span>
+          Always curious. Always learning. Always building.
+          <span>✧</span>
+        </motion.div>
       </div>
+
+      <AnimatePresence>
+        {activeCategory && (
+          <motion.div
+            className="skills-modal-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveCategory(null)}
+          >
+            <motion.div
+              className={`skills-modal-card ${activeCategory.color}`}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="skills-modal-title"
+              initial={reduceMotion ? false : { opacity: 0, y: 30, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: 20, scale: 0.97 }}
+              transition={{ duration: 0.3 }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="skills-modal-close"
+                onClick={() => setActiveCategory(null)}
+                aria-label="Close skills popup"
+              >
+                <FaXmark />
+              </button>
+
+              <div className="skills-modal-icon">
+                {activeCategory.icon}
+              </div>
+
+              <span className="skills-modal-eyebrow">
+                MY TECHNICAL TOOLKIT
+              </span>
+
+              <h2 id="skills-modal-title">
+                {activeCategory.title}
+              </h2>
+
+              <p className="skills-modal-description">
+                {activeCategory.description}
+              </p>
+
+              <div className="skills-modal-list">
+                {activeCategory.items.map((item, index) => (
+                  <motion.span
+                    key={item}
+                    className="skills-modal-chip"
+                    initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.06 }}
+                  >
+                    {item}
+                  </motion.span>
+                ))}
+              </div>
+
+              <div className="skills-modal-bottom">
+                <span>ALWAYS LEARNING • ALWAYS GROWING</span>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

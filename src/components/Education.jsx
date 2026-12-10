@@ -33,7 +33,7 @@ function Education() {
             </p>
 
             <p className="mt-3">
-              CGPA : <span className="text-blue-400">7.9</span>
+              CGPA : <span className="text-blue-400">8.0</span>
             </p>
           </div>
 

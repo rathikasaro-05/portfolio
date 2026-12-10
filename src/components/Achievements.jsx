@@ -1,98 +1,146 @@
-import { motion } from "framer-motion";
-import { achievements } from "../data/portfolio";
-import { FaTrophy } from "react-icons/fa";
+
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { achievements } from "../data/portfolio";
+import {
+  FaTrophy,
+  FaEye,
+  FaArrowRight,
+  FaStar,
+} from "react-icons/fa";
 import PreviewModal from "./PreviewModal";
 
 function Achievements() {
   const [selectedImage, setSelectedImage] = useState(null);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section
-      id="achievements"
-      className="bg-slate-950 text-white py-24 px-8"
-    >
-      <div className="max-w-7xl mx-auto">
+    <>
+      <section id="achievements" className="achievements-section">
+        <div className="achievements-container">
 
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-20"
-        >
-          <h2 className="text-5xl font-bold">
-            My <span className="text-cyan-400">Achievements</span>
-          </h2>
+          {/* SECTION HEADING */}
+          <motion.div
+            className="achievements-heading"
+            initial={reduceMotion ? false : { opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            viewport={{ once: true }}
+          >
+            <span className="achievements-eyebrow">
+              MOMENTS WORTH CELEBRATING
+            </span>
 
-          <p className="text-gray-400 mt-5">
-            Events, competitions and accomplishments throughout my academic journey.
-          </p>
-        </motion.div>
+            <h2>
+              Achievements & <span>Highlights.</span>
+            </h2>
 
-        {/* Achievement Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="achievements-heading-line" />
 
-          {achievements.map((item, index) => (
+            <p>
+              Events, competitions and accomplishments that have shaped
+              my academic journey and inspired me to keep growing.
+            </p>
+          </motion.div>
 
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.15 }}
-              viewport={{ once: true }}
-              whileHover={{
-                y: -10,
-                scale: 1.03,
-              }}
-              className="bg-slate-900 border border-slate-700 rounded-2xl p-8 hover:border-yellow-400 hover:shadow-[0_0_35px_rgba(250,204,21,0.3)] transition-all"
-            >
+          {/* ACHIEVEMENT COUNT */}
+          <div className="achievements-topline">
+            <span>MY PROUD MOMENTS</span>
 
-              <div className="text-5xl text-yellow-400 mb-6">
-                <FaTrophy />
-              </div>
+            <span className="achievements-count">
+              {String(achievements.length).padStart(2, "0")} ACHIEVEMENTS
+            </span>
+          </div>
 
-              <h3 className="text-2xl font-bold">
-                {item.title}
-              </h3>
-
-              <p className="text-cyan-400 mt-3">
-                {item.organization}
-              </p>
-
-              <p className="text-gray-400 mt-5 leading-7">
-                {item.description}
-              </p>
-
-              <span className="inline-block mt-6 bg-yellow-500/20 text-yellow-300 px-4 py-2 rounded-full">
-                {item.year}
-              </span>
-
-              {/* Preview Button */}
-              <button
-                onClick={() => setSelectedImage(item)}
-                className="mt-6 w-full bg-cyan-500 hover:bg-cyan-600 text-white py-3 rounded-xl font-semibold transition"
+          {/* ACHIEVEMENT GRID */}
+          <div className="achievements-grid">
+            {achievements.map((item, index) => (
+              <motion.article
+                key={item.id ?? `${item.title}-${index}`}
+                className="achievement-card"
+                initial={reduceMotion ? false : { opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: index * 0.1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                whileHover={reduceMotion ? undefined : { y: -8 }}
               >
-                Preview
-              </button>
+                {/* CARD DECORATION */}
+                <div className="achievement-card-top">
+                  <div className="achievement-trophy-icon">
+                    <FaTrophy />
+                  </div>
 
-            </motion.div>
+                  <span className="achievement-star">
+                    <FaStar />
+                  </span>
+                </div>
 
-          ))}
+                {/* DETAILS */}
+                <span className="achievement-label">
+                  ACHIEVEMENT {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <h3>{item.title}</h3>
+
+                <p className="achievement-organization">
+                  {item.organization}
+                </p>
+
+                <p className="achievement-description">
+                  {item.description}
+                </p>
+
+                {/* YEAR */}
+                <div className="achievement-card-footer">
+                  <span className="achievement-year">
+                    {item.year}
+                  </span>
+
+                  {item.preview ? (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedImage(item)}
+                      className="achievement-preview-button"
+                    >
+                      <FaEye />
+                      View Proof
+                      <FaArrowRight className="achievement-arrow" />
+                    </button>
+                  ) : (
+                    <span className="achievement-highlight">
+                      <FaStar />
+                      PROUD MOMENT
+                    </span>
+                  )}
+                </div>
+              </motion.article>
+            ))}
+          </div>
+
+          {/* FOOTER */}
+          <motion.div
+            className="achievements-footer"
+            initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <span>✦</span>
+            Small steps, meaningful milestones, bigger dreams.
+            <span>✦</span>
+          </motion.div>
 
         </div>
+      </section>
 
-      </div>
-
-      {/* Preview Modal */}
+      {/* PREVIEW MODAL */}
       <PreviewModal
         isOpen={selectedImage !== null}
         onClose={() => setSelectedImage(null)}
         image={selectedImage?.preview}
         title={selectedImage?.title}
       />
-    </section>
+    </>
   );
 }
 
